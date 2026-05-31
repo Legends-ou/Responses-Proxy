@@ -1,0 +1,20 @@
+{
+  "name": "sharedchat-responses-proxy",
+  "version": "0.1.0",
+  "description": "Local OpenAI-compatible proxy that maps Chat Completions requests to an upstream Responses API endpoint.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "client": "node src/server.js",
+    "start": "node src/server.js",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

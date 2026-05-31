@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>响应代理</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>响应代理</h1>
+        <p>把 Responses 上游转换为 OpenAI Compatible 接口</p>
+      </div>
+      <div class="top-actions">
+        <label class="switch">
+          <input id="themeSwitch" type="checkbox" aria-label="切换黑夜皮肤">
+          <span class="track"><span class="thumb"></span></span>
+          <strong id="themeLabel">白天</strong>
+        </label>
+        <label class="switch">
+          <input id="runSwitch" type="checkbox" aria-label="启动或停止代理">
+          <span class="track"><span class="thumb"></span></span>
+          <strong id="runLabel">已停止</strong>
+        </label>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="field wide">
+        <label for="relayUrl">上游地址或 /v1/responses 地址</label>
+        <input id="relayUrl" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field wide">
+        <label for="upstreamKey">上游密钥</label>
+        <input id="upstreamKey" type="password" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="row">
+        <div class="field grow">
+          <label for="modelSelect">模型</label>
+          <select id="modelSelect"></select>
+        </div>
+        <button id="loadModels" class="primary">获取模型</button>
+      </div>
+
+      <div class="row">
+        <div class="field grow">
+          <label for="baseUrl">OpenAI 兼容接口地址</label>
+          <input id="baseUrl" readonly>
+        </div>
+        <button id="copyBase">复制 URL</button>
+      </div>
+
+      <div class="row">
+        <div class="field grow">
+          <label for="localKey">本地转发密钥</label>
+          <input id="localKey" readonly>
+        </div>
+        <button id="copyKey">复制密钥</button>
+        <button id="resetKey">重置</button>
+      </div>
+
+      <div class="status">
+        <span id="statusDot"></span>
+        <span id="statusText">就绪。</span>
+      </div>
+
+      <pre id="log">桌面应用已就绪。</pre>
+    </section>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>
