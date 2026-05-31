@@ -1,6 +1,6 @@
 [package]
 name = "responses-proxy-client"
-version = "0.1.0"
+version = "0.1.1"
 description = "Desktop client for a local Chat Completions to Responses proxy"
 authors = ["Responses Proxy"]
 license = "MIT"

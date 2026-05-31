@@ -167,7 +167,39 @@ fn proxy_root(app: &AppHandle) -> Result<PathBuf, String> {
     }
 
     #[cfg(not(debug_assertions))]
-    app.path().resource_dir().map_err(|error| error.to_string())
+    {
+        let resource_dir = app.path().resource_dir().map_err(|error| error.to_string())?;
+        let mut candidates = vec![
+            resource_dir.clone(),
+            resource_dir.join("_up_"),
+            resource_dir.join("resources"),
+            resource_dir.join("resources").join("_up_"),
+        ];
+
+        if let Ok(exe_path) = std::env::current_exe() {
+            if let Some(exe_dir) = exe_path.parent() {
+                candidates.push(exe_dir.to_path_buf());
+                candidates.push(exe_dir.join("_up_"));
+                candidates.push(exe_dir.join("resources"));
+                candidates.push(exe_dir.join("resources").join("_up_"));
+            }
+        }
+
+        for candidate in &candidates {
+            if candidate.join("src").join("server.js").exists() {
+                return Ok(candidate.clone());
+            }
+        }
+
+        let checked = candidates
+            .iter()
+            .map(|path| path.display().to_string())
+            .collect::<Vec<_>>()
+            .join(", ");
+        Err(format!(
+            "Proxy server was not found in bundled resources. Checked: {checked}"
+        ))
+    }
 }
 
 fn read_config(app: &AppHandle) -> Result<ProxyConfig, String> {
